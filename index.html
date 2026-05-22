@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Laiba Noor | Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI';}
+html{scroll-behavior:smooth;}
+body{background:#0f172a;color:white;transition:0.3s;}
+
+.light{background:white;color:black;}
+.light .card{background:#f1f5f9;}
+.light header{background:#e2e8f0;}
+
+header{
+background:#020617;
+padding:15px;
+text-align:center;
+position:sticky;
+top:0;
+z-index:1000;
+}
+nav a{
+margin:0 10px;
+color:#38bdf8;
+text-decoration:none;
+}
+nav a.active{border-bottom:2px solid #38bdf8;}
+
+.hero{
+text-align:center;
+padding:80px 20px;
+}
+.hero span{color:#38bdf8;}
+.btn{
+display:inline-block;
+padding:10px 20px;
+background:#38bdf8;
+color:black;
+border-radius:5px;
+text-decoration:none;
+margin:10px;
+}
+
+section{
+padding:60px 20px;
+max-width:1000px;
+margin:auto;
+}
+h2{text-align:center;color:#38bdf8;margin-bottom:20px;}
+
+.card{
+background:#1e293b;
+padding:20px;
+border-radius:10px;
+margin:15px 0;
+transition:0.3s;
+}
+.card:hover{transform:scale(1.03);}
+
+.projects{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:15px;
+}
+
+.skill{margin:10px 0;}
+.bar{background:#334155;border-radius:5px;}
+.fill{background:#38bdf8;padding:5px;border-radius:5px;}
+
+input,textarea{
+width:100%;
+padding:10px;
+margin:8px 0;
+border:none;
+border-radius:5px;
+}
+
+footer{
+text-align:center;
+padding:20px;
+background:#020617;
+}
+
+/* ANIMATION */
+.hidden{opacity:0;transform:translateY(30px);transition:0.6s;}
+.show{opacity:1;transform:translateY(0);}
+
+@media(max-width:600px){
+.hero h1{font-size:1.8rem;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#contact">Contact</a>
+<button onclick="toggleMode()" class="btn">🌙</button>
+</nav>
+</header>
+
+<div class="hero">
+<h1>Hi, I'm <span>Laiba Noor</span></h1>
+<p id="typing"></p>
+
+<a href="cv.pdf" download class="btn">Download CV</a>
+<a href="#contact" class="btn">Hire Me</a>
+
+<br>
+<a href="https://github.com/engrlaiba" class="btn">GitHub</a>
+<a href="https://linkedin.com/in/yourprofile" class="btn">LinkedIn</a>
+</div>
+
+<section id="about">
+<h2>About Me</h2>
+<div class="card">
+<p>I am a Software Engineering student with a strong interest in web development. I enjoy building simple and user-friendly websites and continuously improving my skills. Currently, I am looking for internship opportunities to gain real world experience.</p>
+</div>
+</section>
+
+<section id="skills">
+<h2>Skills</h2>
+<div class="card">
+
+<div class="skill">HTML<div class="bar"><div class="fill" style="width:90%"></div></div></div>
+<div class="skill">CSS<div class="bar"><div class="fill" style="width:85%"></div></div></div>
+<div class="skill">JavaScript<div class="bar"><div class="fill" style="width:70%"></div></div></div>
+<div class="skill">PHP<div class="bar"><div class="fill" style="width:75%"></div></div></div>
+
+</div>
+</section>
+
+<section id="projects">
+<h2>Projects</h2>
+
+<div class="projects">
+
+<div class="card">
+<img src="project1.jpg" style="width:100%;border-radius:10px;">
+<h3>Recipe System</h3>
+<p>Web app with login system.</p>
+<a href="#" class="btn">GitHub</a>
+</div>
+
+<div class="card">
+<img src="project2.jpg" style="width:100%;border-radius:10px;">
+<h3>CPU Scheduling</h3>
+<p>Algorithms in C.</p>
+<a href="#" class="btn">GitHub</a>
+</div>
+
+<div class="card">
+<img src="project3.jpg" style="width:100%;border-radius:10px;">
+<h3>Market Link</h3>
+<p>Marketplace website.</p>
+<a href="#" class="btn">GitHub</a>
+</div>
+
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact Me</h2>
+
+<div class="card" style="text-align:center;">
+
+<p>Email:</p>
+<a href="engineering.laiba.4.8@gmail.com" class="btn">engineering.laiba.4.8@gmail.com</a>
+
+<br><br>
+
+<p>GitHub:</p>
+<a href="https://github.com/engrlaiba" class="btn">GitHub Profile</a>
+
+<br><br>
+
+<p>🔗 LinkedIn:</p>
+<a href="https://linkedin.com/in/yourprofile" class="btn">LinkedIn Profile</a>
+
+</div>
+
+</section>
+
+<footer>
+<p>© 2026 Laiba Noor</p>
+</footer>
+
+<script>
+
+let text="Web Developer | Problem Solver | Fast Learner";
+let i=0;
+function type(){
+if(i<text.length){
+document.getElementById("typing").innerHTML+=text.charAt(i);
+i++;
+setTimeout(type,50);
+}}
+type();
+
+function toggleMode(){
+document.body.classList.toggle("light");
+}
+
+let observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+}});
+});
+document.querySelectorAll("section").forEach(sec=>{
+sec.classList.add("hidden");
+observer.observe(sec);
+});
+
+
+let sections=document.querySelectorAll("section");
+let navLinks=document.querySelectorAll("nav a");
+
+window.onscroll=()=>{
+sections.forEach(sec=>{
+let top=window.scrollY;
+let offset=sec.offsetTop-100;
+let height=sec.offsetHeight;
+let id=sec.getAttribute("id");
+
+if(top>=offset && top<offset+height){
+navLinks.forEach(link=>link.classList.remove("active"));
+document.querySelector('nav a[href*='+id+']').classList.add("active");
+}
+});
+};
+</script>
+
+</body>
+</html>
